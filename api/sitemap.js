@@ -1,5 +1,6 @@
 'use strict';
 
+const {resolveRuntimeConfig}=require('./config.js');
 const ORIGIN='https://footbazed47.vercel.app';
 const PAGE_SIZE=1000;
 const MAX_PAGES=10;
@@ -41,13 +42,13 @@ function safeSupabaseUrl(value){
   }catch{return'';}
 }
 
-async function readAll(baseUrl,key,table,select,order){
+async function readAll(baseUrl,key,table,signal){
   const result=[];
   for(let page=0;page<MAX_PAGES;page+=1){
-    const query=new URLSearchParams({select,order:`${order}.asc`});
+    const query=new URLSearchParams({select:'id',order:'id.asc'});
     const response=await fetch(`${baseUrl}/rest/v1/${table}?${query}`,{
-      headers:{apikey:key,Authorization:`Bearer ${key}`,Range:`${page*PAGE_SIZE}-${(page+1)*PAGE_SIZE-1}`},
-      signal:AbortSignal.timeout(8_000)
+      headers:{apikey:key,Range:`${page*PAGE_SIZE}-${(page+1)*PAGE_SIZE-1}`},
+      signal,redirect:'error'
     });
     if(!response.ok)throw new Error(`sitemap_${table}_${response.status}`);
     const rows=await response.json();
@@ -65,22 +66,21 @@ module.exports=async function handler(req,res){
     return;
   }
 
-  const baseUrl=safeSupabaseUrl(process.env.SUPABASE_URL);
-  const key=String(process.env.SUPABASE_SERVICE_ROLE_KEY||'');
+  const config=resolveRuntimeConfig();
+  const baseUrl=safeSupabaseUrl(config.supabaseUrl);
+  const key=config.supabaseKey;
   let data={};
   let degraded=false;
   if(baseUrl&&key){
     try{
-      const [clubs,players,competitions,matches]=await Promise.all([
-        readAll(baseUrl,key,'clubs','id,updated_at','id'),
-        readAll(baseUrl,key,'players','id,created_at','id'),
-        readAll(baseUrl,key,'competitions','id,updated_at','id'),
-        readAll(baseUrl,key,'matches','id','id')
-      ]);
+      const signal=AbortSignal.timeout(7000);
+      const [clubs,players,competitions,matches]=await Promise.all(
+        ['clubs','players','competitions','matches'].map(table=>readAll(baseUrl,key,table,signal))
+      );
       data={clubs,players,competitions,matches};
-    }catch(error){
+    }catch{
       degraded=true;
-      console.error('Sitemap data error:',error instanceof Error?error.message:'unknown');
+      console.error('Sitemap catalog unavailable');
     }
   }else degraded=true;
 

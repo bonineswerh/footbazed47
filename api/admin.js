@@ -34,13 +34,19 @@ function sendJson(res, status, body) {
 function request(url, options = {}, body) {
   return new Promise((resolve, reject) => {
     const req = https.request(url, options, response => {
-      let raw = '';
+      let raw = '', received = 0;
+      response.on('error', reject);
+      response.on('aborted', () => reject(new Error('Upstream response interrupted')));
       response.setEncoding('utf8');
       response.on('data', chunk => {
-        raw += chunk;
-        if (Buffer.byteLength(raw) > MAX_UPSTREAM_BYTES) {
-          req.destroy(new Error('Upstream response is too large'));
+        received += Buffer.byteLength(chunk);
+        if (received > MAX_UPSTREAM_BYTES) {
+          const error = new Error('Upstream response is too large');
+          reject(error);
+          req.destroy(error);
+          return;
         }
+        raw += chunk;
       });
       response.on('end', () => resolve({
         status: response.statusCode || 500,

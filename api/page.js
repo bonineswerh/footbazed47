@@ -23,7 +23,7 @@ function routeFromPath(value){
 
 function renderDocument(html,metadata){
   const en=/^\/en(?:\/|$)/u.test(metadata.path);
-  let result=html.replace(/<title>[\s\S]*?<\/title>/,'<title>'+escape(metadata.title)+'</title>');
+  let result=html.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+escape(metadata.title)+'</title>');
   const meta=(name,value)=>{result=result.replace(new RegExp('(<meta (?:name|property)="'+name+'" content=")[^"]*(")'),(_,prefix,suffix)=>prefix+escape(value)+suffix);};
   meta('description',metadata.description);
   meta('robots',metadata.index?'index,follow':'noindex,nofollow');
@@ -36,10 +36,10 @@ function renderDocument(html,metadata){
   result=result.replace('</head>',links.map(([lang,url])=>`<link rel="alternate" hreflang="${lang}" href="${escape(url)}">`).join('\n')+'\n</head>');
   if(metadata.structuredData){
     const json=JSON.stringify({'@context':'https://schema.org',...metadata.structuredData}).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
-    result=result.replace('</head>',`<script type="application/ld+json" id="fbzStructuredData">${json}</script>\n</head>`);
+    result=result.replace('</head>',()=>`<script type="application/ld+json" id="fbzStructuredData">${json}</script>\n</head>`);
   }
   const fallback=`<noscript><main class="no-script"><h1>${escape(metadata.title)}</h1><p>${escape(metadata.description)}</p><p>${en?'Enable JavaScript to rate matches, search and use your football diary.':'Для оценок, поиска и футбольного дневника включите JavaScript.'}</p><a href="${en?'/en':''}/matches">${en?'Match calendar':'Календарь матчей'}</a></main></noscript>`;
-  return result.replace('<body>','<body>\n'+fallback);
+  return result.replace('<body>',()=>'<body>\n'+fallback);
 }
 
 async function resolvePage(route,config,request=fetch){
@@ -53,7 +53,7 @@ async function resolvePage(route,config,request=fetch){
   const [table,select]=entities[route.kind];
   const url=new URL(`/rest/v1/${table}`,config.supabaseUrl);
   url.search=new URLSearchParams({id:`eq.${route.id}`,select,limit:'1'}).toString();
-  const response=await request(url,{headers:{apikey:config.supabaseKey},signal:AbortSignal.timeout(3500)});
+  const response=await request(url,{headers:{apikey:config.supabaseKey},redirect:'error',signal:AbortSignal.timeout(3500)});
   if(!response.ok)throw new Error('public_data_unavailable');
   const rows=await response.json();
   if(!Array.isArray(rows))throw new Error('public_data_invalid');
