@@ -1,6 +1,7 @@
 'use strict';
 
 let authEmailStored='';
+let authDialogVersion=0;
 let authMode='login';
 let authSessionUserId=null;
 let authStateVersion=0;
@@ -60,12 +61,13 @@ async function loadSessionProfile(user,version){
     CU.favorite_clubs=Array.isArray(favorites)?favorites:[];
     window.FBZHome?.sync(CU);
   }catch(error){
-    console.warn('Favorite clubs load error:',error);
+    console.warn('Favorite clubs unavailable');
   }
   return true;
 }
 
 function onLogout(){
+  if(CU)window.clearSearchHistory?.();
   authStateVersion++;
   authSessionUserId=null;
   profileLoadPromise=null;
@@ -90,9 +92,13 @@ function openAuth(){
   window.FBZOverlay?.open('authOv','#loginEmail');
 }
 
+function registrationOpen(){
+  return window.__FOOTBAZED_RUNTIME_CONFIG__?.registrationOpen===true;
+}
+
 function openRegister(){
   switchToRegister();
-  window.FBZOverlay?.open('authOv','#authEmail');
+  window.FBZOverlay?.open('authOv',registrationOpen()?'#authEmail':'#authStep1 .safety-link');
 }
 
 function closeAuth(){window.FBZOverlay?.close('authOv');}
@@ -106,6 +112,8 @@ function switchToLogin(){
 
 function switchToRegister(){
   authMode='register';
+  document.getElementById('signupFields').hidden=!registrationOpen();
+  document.getElementById('signupPause').hidden=registrationOpen();
   hideAllAuth();
   document.getElementById('authStep1').style.display='block';
   clearAuthError('authE');
@@ -154,7 +162,7 @@ function setAuthError(id,message){
 }
 
 function safeAuthError(error,fallback){
-  console.warn('Auth operation failed:',error?.code||error?.message||error);
+  console.warn('Auth operation failed');
   return window.FBZDomain.authErrorMessage(error,fallback);
 }
 
@@ -230,6 +238,7 @@ async function updateRecoveredPassword(){
 }
 
 async function sendOTP(){
+  if(!registrationOpen()||authMode!=='register')return;
   const email=document.getElementById('authEmail').value.trim();
   if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
     setAuthError('authE','Введите корректный email');
@@ -240,9 +249,11 @@ async function sendOTP(){
   button.disabled=true;
   button.textContent='Отправляем...';
   clearAuthError('authE');
+  const dialog=authDialogVersion;
   try{
     const{error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
     if(error)throw error;
+    if(dialog!==authDialogVersion||authMode!=='register')return;
     authEmailStored=email;
     document.getElementById('authEmailShow').textContent=email;
     showAuthStep(2);
@@ -257,6 +268,7 @@ async function sendOTP(){
 }
 
 async function verifyOTP(){
+  if(!registrationOpen()||authMode!=='register')return;
   const code=document.getElementById('authCode').value.trim();
   if(!/^\d{6}$/.test(code)){
     setAuthError('authE2','Введите 6-значный код');
@@ -320,7 +332,7 @@ async function saveProfile(){
       username,
       display_name:username,
       bio:bio||null,
-      is_public:true
+      is_public:false
     });
     if(insertError){
       if(insertError.code==='23505'){
@@ -356,6 +368,14 @@ async function doLogout(){
 }
 
 function initAuthInteractions(){
+  document.getElementById('authOv')?.addEventListener('fbz:overlay-close',()=>{
+    authDialogVersion++;
+    authEmailStored='';
+    for(const id of ['loginEmail','loginPass','authEmail','authCode','rU','rP','rB','recoveryEmail','newPassword','newPasswordConfirm']){
+      document.getElementById(id).value='';
+    }
+    document.getElementById('authEmailShow').textContent='';
+  });
   document.getElementById('loginPass')?.addEventListener('keydown',event=>{
     if(event.key==='Enter')doLogin();
   });

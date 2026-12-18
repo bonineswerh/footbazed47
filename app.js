@@ -24,16 +24,12 @@ const I={
   copy:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9.75a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184"/></svg>`,
   share:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5"/></svg>`,
   send:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12zm0 0h7.5"/></svg>`,
-  inbox:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 13.5h3.86a2.25 2.25 0 0 1 2.012 1.244l.256.512a2.25 2.25 0 0 0 2.013 1.244h3.218a2.25 2.25 0 0 0 2.013-1.244l.256-.512a2.25 2.25 0 0 1 2.013-1.244h3.859m-17.5 0V6.108c0-1.135.845-2.098 1.976-2.192a48.424 48.424 0 0 1 11.048 0c1.131.094 1.976 1.057 1.976 2.192V13.5"/></svg>`,
-  outbox:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7.875 14.25l1.214 1.942a2.25 2.25 0 001.908 1.058h2.006c.776 0 1.497-.4 1.908-1.058l1.214-1.942M2.25 13.5h3.86a2.25 2.25 0 012.012 1.244l.256.512a2.25 2.25 0 002.013 1.244h3.218a2.25 2.25 0 002.013-1.244l.256-.512a2.25 2.25 0 012.013-1.244h3.859M12 3v8.25m0 0l-3-3m3 3l3-3"/></svg>`,
-  sparkle:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09zM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 0 0-2.455 2.456z"/></svg>`,
   save:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>`,
   link:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg>`,
   edit:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/></svg>`,
   settings:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.661.84.076.034.151.07.225.108.33.167.722.143 1.03-.067l1.058-.72a1.125 1.125 0 0 1 1.45.12l1.833 1.833c.39.39.44 1.002.12 1.45l-.72 1.058c-.21.308-.234.7-.067 1.03.038.074.074.149.108.225.154.348.466.598.84.661l1.281.213c.542.09.94.56.94 1.11v2.593c0 .55-.398 1.02-.94 1.11l-1.281.213a1.125 1.125 0 0 0-.84.661 5.5 5.5 0 0 1-.108.225c-.167.33-.143.722.067 1.03l.72 1.058c.32.448.27 1.06-.12 1.45l-1.833 1.833a1.125 1.125 0 0 1-1.45.12l-1.058-.72c-.308-.21-.7-.234-1.03-.067a5.5 5.5 0 0 1-.225.108 1.125 1.125 0 0 0-.661.84l-.213 1.281c-.09.542-.56.94-1.11.94h-2.593c-.55 0-1.02-.398-1.11-.94l-.213-1.281a1.125 1.125 0 0 0-.661-.84 5.5 5.5 0 0 1-.225-.108c-.33-.167-.722-.143-1.03.067l-1.058.72a1.125 1.125 0 0 1-1.45-.12l-1.833-1.833a1.125 1.125 0 0 1-.12-1.45l.72-1.058c.21-.308.234-.7.067-1.03a5.5 5.5 0 0 1-.108-.225 1.125 1.125 0 0 0-.84-.661l-1.281-.213a1.125 1.125 0 0 1-.94-1.11v-2.593c0-.55.398-1.02.94-1.11l1.281-.213c.374-.063.686-.313.84-.661.034-.076.07-.151.108-.225.167-.33.143-.722-.067-1.03l-.72-1.058a1.125 1.125 0 0 1 .12-1.45l1.833-1.833a1.125 1.125 0 0 1 1.45-.12l1.058.72c.308.21.7.234 1.03.067.074-.038.149-.074.225-.108.348-.154.598-.466.661-.84l.213-1.281Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>`,
   photo:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0z"/></svg>`,
   chart:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125z"/></svg>`,
-  target:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zM12 8.25a3.75 3.75 0 100 7.5 3.75 3.75 0 000-7.5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25V4.5m0 15v2.25M2.25 12H4.5m15 0h2.25"/></svg>`,
   dashboard:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75h6.5v6.5h-6.5v-6.5Zm10 0h6.5v6.5h-6.5v-6.5Zm-10 10h6.5v6.5h-6.5v-6.5Zm10 0h6.5v6.5h-6.5v-6.5Z"/></svg>`,
   sync:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992V4.356m-.97 4.096A9 9 0 1 0 21 12m-13.023 2.652H2.985v4.992m.97-4.096A9 9 0 0 0 3 12"/></svg>`,
   refresh:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992V4.356m-.97 4.096A9 9 0 1 0 21 12"/></svg>`,
@@ -95,7 +91,7 @@ function ensureFeedModule(){
   return ensureFeatureModule({key:'feed',styleId:'feedStyles',style:'css/feed.css?v=20261010-polish',script:'js/feed.js?v=20261009-controls',ready:()=>window.FBZFeed});
 }
 function ensureSearchModule(){
-  return ensureFeatureModule({key:'search',styleId:'searchStyles',style:'css/search.css?v=20261007-search',script:'js/search.js?v=20261030-journey',ready:()=>window.FBZSearch});
+  return ensureFeatureModule({key:'search',styleId:'searchStyles',style:'css/search.css?v=20261007-search',script:'js/search.js?v=20261218',ready:()=>window.FBZSearch});
 }
 let reportOpenVersion=0;
 function reportContent(type,id){
@@ -247,7 +243,7 @@ function renderNav(){
     if(hb)hb.innerHTML=`<button class="btn btn-l" data-fbz-click="shell.go-matches">Смотреть матчи →</button>`;
   }else{
     nr.innerHTML=`<button class="header-icon-button" type="button" data-fbz-click="app.open-settings" aria-label="Настройки" title="Настройки">${ico('settings',18)}</button><button class="nbtn nbtn-lime" data-fbz-click="shell.open-auth">Войти</button>`;
-    if(hb)hb.innerHTML=`<button class="btn btn-l" data-fbz-click="shell.open-register">Начать свой дневник</button><button class="btn btn-g" data-fbz-click="shell.go-matches">Посмотреть матчи</button>`;
+    if(hb)hb.innerHTML=`<button class="btn btn-l" data-fbz-click="app.preview-diary">Попробовать дневник</button><button class="btn btn-g" data-fbz-click="shell.go-matches">Посмотреть матчи</button>`;
   }
   window.FBZHome?.sync(CU);
 }
@@ -421,7 +417,7 @@ async function addFriend(fid){
   }catch(error){if(CU?.id===user)toast('Не удалось отправить заявку','err');return false;}
 }
 function ensureProfileModule(){
-  return Promise.all([ensureFeatureModule({key:'profile',styleId:'profileStyles',style:'css/profile.css?v=20261028-personal',script:'js/profile.js?v=20261030-journey',ready:()=>window.FBZProfile}),ensureExploreModule()]).then(([profile])=>profile);
+  return Promise.all([ensureFeatureModule({key:'profile',styleId:'profileStyles',style:'css/profile.css?v=20261028-personal',script:'js/profile.js?v=20261102-comparison',ready:()=>window.FBZProfile}),ensureExploreModule()]).then(([profile])=>profile);
 }
 async function ensureExploreModule(){
   await ensureFeatureModule({key:'explore-model',script:'js/explore-model.js?v=2',ready:()=>window.FBZExploreModel});
@@ -450,7 +446,7 @@ async function expStats(c,a,u){
 function editProfile(){
   profileVersion++;
   const user=CU?.id,route=routeVersion,profile=profileVersion;
-  ensureFeatureModule({key:'profile-editor',styleId:'profileEditorCss',style:'css/profile-editor.css?v=20261008-refine',script:'js/profile-editor.js?v=20261008-refine',ready:()=>window.FBZProfileEditor})
+  ensureFeatureModule({key:'profile-editor',styleId:'profileEditorCss',style:'css/profile-editor.css?v=20261008-refine',script:'js/profile-editor.js?v=20261218',ready:()=>window.FBZProfileEditor})
     .then(editor=>{if(CP==='profile'&&user&&CU?.id===user&&routeVersion===route&&profileVersion===profile)editor.open();}).catch(()=>{});
 }
 
@@ -494,12 +490,26 @@ function closeShare(){window.FBZShare?.close();}
 function downloadShare(){window.FBZShare?.download();}
 function copyShare(){return window.FBZShare?.copy();}
 
+// Never share recent queries across accounts or persist them in local storage.
+function recentSearchKey(){return 'fbz:recent-searches:'+(CU?.id||'guest');}
+function clearSearchHistory(){
+  try{sessionStorage.removeItem(recentSearchKey());}catch{return false;}
+  return true;
+}
+try{localStorage.removeItem('fbz:recent-searches');}catch{}
 function openSettings(){
   const ov=document.getElementById('settingsOv');
   if(!ov)return;
   window.FBZAppearance?.syncControls();
   const language=document.getElementById('setLanguage');
   if(language)language.value=window.FBZLocale?.language||'ru';
+  ov.querySelector('.settings-box').scrollTop=0;
+  document.getElementById('privacySettings').open=false;
+  document.getElementById('privacyAudience').textContent=!CU?'История поиска хранится в этой вкладке.':
+    CU.is_public===true?'Профиль открыт. В редакторе профиля можно изменить видимость.':'Профиль закрыт. Видимость каждой оценки настраивается отдельно.';
+  document.getElementById('privacyProfile').hidden=!CU;
+  document.getElementById('privacyBlocks').hidden=!CU;
+  document.getElementById('privacyResult').textContent='';
   FBZOverlay.open('settingsOv','.settings-head .icon-btn');
 }
 function closeSettings(){FBZOverlay.close('settingsOv');}
@@ -570,6 +580,17 @@ FBZActions.register({
   "app.account-go-admin":()=>{FBZAccount.close();return go('admin');},
   "app.toggle-notif":()=>toggleNotif(),
   "app.open-settings":()=>openSettings(),
+  "app.preview-diary":async(event,button)=>{
+    const route=routeVersion;
+    button.focus({preventScroll:true});
+    try{
+      const preview=await ensureFeatureModule({key:'diary-preview',styleId:'diaryPreviewCss',style:'css/diary-preview.css?v=1',script:'js/diary-preview.js?v=1',ready:()=>window.FBZDiaryPreview});
+      if(!CU&&route===routeVersion&&button.isConnected&&!document.querySelector('.overlay.on'))preview.open();
+    }catch{if(route===routeVersion)toast('Не удалось открыть пример. Попробуйте ещё раз.','err');}
+  },
+  "app.privacy-profile":()=>{closeSettings();if(CU)go('profile',{uid:CU.id});},
+  "app.privacy-blocks":()=>{closeSettings();return manageUserBlocks();},
+  "app.clear-search":()=>{document.getElementById('privacyResult').textContent=clearSearchHistory()?'История поиска очищена.':'Хранилище вкладки недоступно.';},
   "app.report-content":(event,element,[type,id])=>{element.focus({preventScroll:true});return reportContent(type,id);},
   "app.manage-blocks":(event,element,[uid,name])=>{element.focus({preventScroll:true});return manageUserBlocks(uid,name);},
   "app.toggle-account-menu":()=>toggleAccountMenu(),

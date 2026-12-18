@@ -31,6 +31,6 @@ test('home restores guest copy after logout',async({page})=>{
   await page.getByRole('button',{name:'Меню аккаунта bazed',exact:true}).click();
   await page.getByRole('menuitem',{name:'Выйти',exact:true}).click();
   await expect(page.locator('#homeEditorialTitle')).toHaveText('Футбол, который остаётся с тобой.',{useInnerText:true});
-  await expect(page.locator('#heroBtns').getByRole('button',{name:'Начать свой дневник'})).toBeVisible();
+  await expect(page.locator('#heroBtns').getByRole('button',{name:'Попробовать дневник'})).toBeVisible();
   await expect(page.locator('#homeDashboard')).toBeHidden();
 });

@@ -18,7 +18,7 @@
   }
 
   function focusableElements(overlay){
-    return [...overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')]
+    return [...overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),details>summary,a[href],[tabindex]:not([tabindex="-1"])')]
       .filter(el=>!el.hidden&&el.offsetParent!==null);
   }
 

@@ -2,7 +2,14 @@ import {expect,test} from '@playwright/test';
 import {installSupabaseMock} from './mock-supabase.mjs';
 
 async function accessibility(page){
-  await page.evaluate(async()=>{await document.fonts.ready;await Promise.all(document.getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})));});
+  await page.evaluate(async()=>{
+    await document.fonts.ready;
+    // Hidden views may own paused transitions whose finished promise never resolves.
+    const surface=document.querySelector('#adminMfaModal')||document.querySelector('#adminSecurityGate');
+    await Promise.all(surface.getAnimations({subtree:true})
+      .filter(a=>a.playState==='running'&&Number.isFinite(a.effect?.getComputedTiming().endTime))
+      .map(a=>a.finished.catch(()=>{})));
+  });
   await page.addScriptTag({url:'/node_modules/axe-core/axe.min.js'});
   const violations=await page.evaluate(async()=>{const result=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}});return result.violations.filter(v=>['critical','serious','moderate'].includes(v.impact)).map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}));});expect(violations).toEqual([]);
 }
@@ -47,7 +54,9 @@ test('MFA: большой SVG из настоящего SDK открывает Q
 for(const width of [320,390,1440])for(const theme of ['dark','light']){
   test(`MFA: закрытая админка и подключение ${width}px ${theme}`,async({page})=>{
     await page.setViewportSize({width,height:844});const {calls,errors}=await prepare(page);
-    await page.goto('/admin?__e2e=1');await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
+    await page.addInitScript(value=>localStorage.setItem('fbz_appearance',JSON.stringify({theme:value})),theme);
+    await page.goto('/admin?__e2e=1');
+    await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
     await expect(page.locator('#adminSecurityGate')).toContainText('Защита администратора');await expect(page.locator('#adminConsole')).toBeHidden();expect(calls).toEqual([]);
     await accessibility(page);
     await page.getByRole('button',{name:'Продолжить',exact:true}).click();

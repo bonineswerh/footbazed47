@@ -138,7 +138,10 @@ for(const width of [320,390,1440]){
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
     await page.evaluate(()=>document.fonts.ready);
     await expect(page).toHaveScreenshot('guest-'+width+'.png',{animations:'disabled',maxDiffPixelRatio:.03});
-    await page.locator('.hero-btns').getByRole('button',{name:'Начать свой дневник'}).click();
+    await page.locator('.hero-btns').getByRole('button',{name:'Попробовать дневник'}).click();
+    await expect(page.locator('#diaryPreview')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.locator('[data-fbz-click="shell.open-auth"]:visible').first().click();
     await expect(page.locator('#authOv')).toBeVisible();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
     await page.screenshot({path:testInfo.outputPath('guest-auth.png')});

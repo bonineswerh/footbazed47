@@ -36,7 +36,7 @@ test('real response policy blocks injected scripts, event attributes and executa
 
 test('a saved search containing quotes and HTML remains inert data when clicked',async({page})=>{
   const query=`Клуб' ");window.cspExecuted=true;// <img src=x onerror=alert(1)> &`;
-  await page.addInitScript(query=>localStorage.setItem('fbz:recent-searches',JSON.stringify([query])),query);
+  await page.addInitScript(query=>sessionStorage.setItem('fbz:recent-searches:3615141a-7700-46b8-9ba5-e4f4450537fc',JSON.stringify([query])),query);
   await page.goto('/?__e2e=1');
   await page.getByRole('button',{name:'Поиск',exact:true}).click();
   const recent=page.locator('.search-recent button');

@@ -9,6 +9,7 @@ const output=path.join(root,'dist');
 const publicFiles=[
   'index.html',
   'admin.html',
+  'safety.html',
   'app.js',
   'styles.css',
   'admin.css',
