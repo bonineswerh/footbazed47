@@ -51,7 +51,9 @@ for(const theme of ['dark','light'])test(`${theme}: navigation, filters, ratings
   await expect(page.getByRole('button',{name:'Меню аккаунта bazed',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Сравнить оценки',exact:true}).click();
   await expect(page.locator('.comparison-match')).toHaveCount(1);
-  await page.getByLabel('Порядок матчей').selectOption('different');
+  await expect(page.locator('.comparison-sort')).toBeHidden();
+  await expect(page.locator('.comparison-pair')).toBeInViewport();
+  await expect(page.locator('.comparison-list-heading')).toContainText('Один общий матч');
   await expect(page.locator('.comparison-gap')).toHaveText('Разница 2');
   await page.getByRole('button',{name:'Закрыть сравнение'}).click();
   await expect(page.getByRole('button',{name:'Сравнить оценки',exact:true})).toBeFocused();
