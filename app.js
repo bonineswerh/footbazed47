@@ -417,7 +417,7 @@ async function addFriend(fid){
   }catch(error){if(CU?.id===user)toast('Не удалось отправить заявку','err');return false;}
 }
 function ensureProfileModule(){
-  return Promise.all([ensureFeatureModule({key:'profile',styleId:'profileStyles',style:'css/profile.css?v=20261028-personal',script:'js/profile.js?v=20261102-comparison',ready:()=>window.FBZProfile}),ensureExploreModule()]).then(([profile])=>profile);
+  return Promise.all([ensureFeatureModule({key:'profile',styleId:'profileStyles',style:'css/profile.css?v=20261028-personal',script:'js/profile.js?v=20261230',ready:()=>window.FBZProfile}),ensureExploreModule()]).then(([profile])=>profile);
 }
 async function ensureExploreModule(){
   await ensureFeatureModule({key:'explore-model',script:'js/explore-model.js?v=2',ready:()=>window.FBZExploreModel});
@@ -584,8 +584,8 @@ FBZActions.register({
     const route=routeVersion;
     button.focus({preventScroll:true});
     try{
-      const preview=await ensureFeatureModule({key:'diary-preview',styleId:'diaryPreviewCss',style:'css/diary-preview.css?v=1',script:'js/diary-preview.js?v=1',ready:()=>window.FBZDiaryPreview});
-      if(!CU&&route===routeVersion&&button.isConnected&&!document.querySelector('.overlay.on'))preview.open();
+      const preview=await ensureFeatureModule({key:'diary-preview',styleId:'diaryPreviewCss',style:'css/diary-preview.css?v=2',script:'js/diary-preview.js?v=2',ready:()=>window.FBZDiaryPreview});
+      if(!CU&&route===routeVersion&&button.isConnected&&button.getClientRects().length&&(!document.querySelector('.overlay.on')||button.closest('#authOv.on')))preview.open();
     }catch{if(route===routeVersion)toast('Не удалось открыть пример. Попробуйте ещё раз.','err');}
   },
   "app.privacy-profile":()=>{closeSettings();if(CU)go('profile',{uid:CU.id});},

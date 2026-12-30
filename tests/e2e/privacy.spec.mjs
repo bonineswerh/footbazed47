@@ -52,7 +52,16 @@ test('registration pause does not collect email and leaves sign-in available',as
   await expect(page.locator('#authEmail')).toBeHidden();
   await expect(page.locator('#authSendBtn')).toBeHidden();
   await page.locator('#authStep1 [data-fbz-click="shell.switch-to-login"]').click();
-  await expect(page.locator('#loginEmail')).toBeVisible();
+  await expect(page.locator('#loginEmail')).toBeFocused();
+  await page.locator('#loginPass').fill('sample');
+  await page.locator('#authLogin [data-fbz-click="shell.switch-to-register"]').click();
+  await expect(page.locator('#signupPause button')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#diaryPreview')).toBeVisible();
+  await expect(page.locator('#authOv')).toBeHidden();
+  await expect(page.locator('#loginPass')).toHaveValue('');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-fbz-click="shell.open-auth"]:visible').first()).toBeFocused();
 });
 
 for(const lang of ['ru','en'])test('guest diary preview stays ephemeral '+lang,async({page},info)=>{
@@ -67,12 +76,21 @@ for(const lang of ['ru','en'])test('guest diary preview stays ephemeral '+lang,a
   await expect(demo).toBeVisible();
   const next=demo.locator('[data-intent="next"]');
   await expect(next).toBeDisabled();
+  await expect(demo.locator('.preview-team svg')).toHaveCount(2);
+  await expect(demo.locator('.preview-event p')).toContainText('84');
+  await expect(demo.locator('[data-round="2"]')).toBeDisabled();
   const pick=n=>demo.locator('[data-score="'+n+'"]').click();
   await pick(1);await pick(9);
   await next.click();await pick(5);await next.click();await pick(7);
   await expect(demo.locator('.preview-response')).toContainText('2 / 3');
   expect(await demo.locator('.preview-panel').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
   await demo.locator('.preview-panel').screenshot({path:info.outputPath('demo.png')});
+  await demo.locator('[data-round="0"]').click();
+  await expect(demo.locator('[data-score="9"]')).toHaveAttribute('aria-pressed','true');
+  await pick(3);
+  await expect(demo.locator('.preview-response')).toContainText('1 / 3');
+  await demo.locator('[data-round="2"]').click();
+  await expect(demo.locator('[data-score="7"]')).toHaveAttribute('aria-pressed','true');
   await next.click();
   await expect(demo.locator('[aria-pressed="true"]')).toHaveCount(0);
   await pick(3);

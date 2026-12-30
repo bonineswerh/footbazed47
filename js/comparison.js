@@ -32,19 +32,37 @@
     const players=(data.players||[]).map(p=>'<button class="comparison-interest" type="button" '+FBZActions.attrs('comparison.player',[Number(p.id)])+'>'+root.FBZMedia.visual({entity:p,kind:'player',className:'collection-mark'})+'<span><strong>'+esc(p.name)+'</strong><small>Вы: '+root.FBZDomain.ratingPresentation(p.my_average,1).value+' · '+Number(p.my_votes)+' оценок</small><small>'+esc(state.peer)+': '+root.FBZDomain.ratingPresentation(p.their_average,1).value+' · '+Number(p.their_votes)+' оценок</small></span></button>').join('');
     return '<details class="comparison-interests"><summary>Клубы, турниры и игроки</summary><p>Любимые клубы выбраны в профилях. Остальные показатели — по публичным оценкам'+(state.filters.competition_id?' выбранного турнира':'')+'.</p><div class="comparison-interest-grid"><section><h4>Любимые клубы</h4>'+(favorites||'<p>Любимые клубы пока не выбраны.</p>')+'</section><section><h4>Турниры, которые вы оцениваете</h4>'+(tournaments?'<ul class="comparison-tournaments">'+tournaments+'</ul>':'<p>Публичных оценок турниров пока нет.</p>')+'</section></div><section class="comparison-players"><h4>Игроки, которых вы оба оцениваете</h4><p>Не менее двух публичных оценок игрока у каждого.</p>'+(players||'<p>Общих часто оцениваемых игроков пока нет.</p>')+'</section></details>';
   }
+  function breakdown(total,similar,exact){
+    const values=[exact,similar-exact,total-similar];
+    if(!values.every(n=>Number.isInteger(n)&&n>=0))return '';
+    const labels=['Совпали','Разница в 1 балл','Разница от 2 баллов'];
+    return '<div class="comparison-breakdown"><div class="comparison-track" aria-hidden="true">'+
+      values.map(n=>'<i style="flex-grow:'+n+'"></i>').join('')+'</div><ul>'+
+      values.map((n,i)=>'<li><span>'+labels[i]+'</span> <b>'+n+'</b></li>').join('')+'</ul></div>';
+  }
   function render(data,s){
     const sum=data.summary||{},total=Number(data.total)||0,items=data.items||[],similar=Number(sum.similar_matches)||0;
     const form=document.getElementById('comparisonFilters');
     form.hidden=total<2&&!s.filters.competition_id;
     form.querySelector('fieldset').hidden=total<2;
-    const metrics=[['Общих матчей',total],['Точно совпали',Number(sum.exact_matches)||0],['Средняя разница',total?Number(sum.average_gap).toFixed(1):'—']];
-    const summary='<section class="comparison-summary" aria-label="Итог сравнения"><div class="comparison-verdict"><strong>'+ (total?Number(sum.similar_percent)+'%':'—')+'</strong><div><h3>Близкие оценки</h3><p class="comparison-sample">'+(total?similar+' из '+total:'Пока нет общих оценок')+'</p><small>Разница не больше одного балла</small></div></div><div class="comparison-metrics">'+metrics.map(([label,value])=>'<div><strong>'+value+'</strong><span>'+label+'</span></div>').join('')+'</div></section>';
+    const metrics=[['Общих матчей',total],['Средняя разница',total?Number(sum.average_gap).toFixed(1):'—']];
+    const summary='<section class="comparison-summary" aria-label="Итог сравнения"><div class="comparison-verdict"><strong>'+Number(sum.similar_percent)+'%</strong><div><h3>Близкие оценки</h3><p class="comparison-sample">'+similar+' из '+total+'</p><small>Разница не больше одного балла</small></div></div>'+
+      '<div class="comparison-metrics">'+metrics.map(([label,value])=>'<div><strong>'+value+'</strong><span>'+label+'</span></div>').join('')+'</div>'+
+      breakdown(total,similar,Number(sum.exact_matches))+'</section>';
     document.getElementById('comparisonOverview').innerHTML=total<2?'':summary+'<details class="comparison-method"><summary>Как считается сравнение</summary><p>Учитываем только публичные оценки завершённых матчей. Средняя разница измеряется в баллах из 10.</p></details>'+(total&&total<5?'<p class="comparison-sample comparison-caution">Пока мало общих оценок — результат может заметно меняться.</p>':'');
     const page=items.length?'<ol class="comparison-matches" aria-label="Общие оценки матчей">'+items.map(row).join('')+'</ol>':'<div class="empty-state"><strong>'+(s.filters.competition_id?'Нет общих оценок этого турнира':'Общих оценок пока нет')+'</strong><p>Сравнение появится, когда вы оба публично оцените один завершённый матч.</p><button class="btn btn-g" type="button" data-fbz-click="'+(s.filters.competition_id?'comparison.clear-filter':'comparison.find-match')+'">'+(s.filters.competition_id?'Все общие турниры':'Найти просмотренный матч')+'</button></div>';
     const pagination='<div class="collection-pagination"><span role="status">'+(items.length?(s.offset+1)+'–'+(s.offset+items.length)+' из '+total:'Нет записей')+'</span><div><button class="btn btn-g btn-sm" type="button" data-fbz-click="comparison.previous" '+(s.offset===0?'disabled':'')+'>Назад</button><button class="btn btn-g btn-sm" type="button" data-fbz-click="comparison.next" '+(!data.has_more?'disabled':'')+'>Далее →</button></div></div>';
     const order={recent:'От новых матчей к старым',closest:'Сначала минимальная разница оценок',different:'Сначала максимальная разница оценок'}[s.filters.sort];
-    const heading=total===1?'<h3>Один общий матч</h3><p>Пока рано судить о сходстве вкусов.</p>':'<h3>Общие матчи</h3><p>'+order+'</p>';
+    const heading=total===1?'<h3>Один общий матч</h3><p>Пока рано судить о сходстве вкусов.</p>':'<h3>Общие матчи</h3><p class="sr-only" role="status">'+order+'</p>';
     return (total?'<div class="comparison-list-heading">'+heading+'</div>':'')+page+(total>12?pagination:'')+interests(data);
+  }
+  function unavailable(s,content){
+    s.confirmed=null;s.hasMore=false;s.peer='';
+    const form=document.getElementById('comparisonFilters');
+    form.hidden=true;form.elements.competition_id.options.length=1;
+    document.getElementById('comparisonWith').textContent='';
+    document.getElementById('comparisonOverview').replaceChildren();
+    content.innerHTML='<div class="empty-state" role="status"><strong>Сравнение недоступно</strong><p>Профиль закрыт или больше недоступен.</p></div>';
   }
   async function load(){
     const s=state;if(!s||!current(s))return;
@@ -58,10 +76,19 @@
     try{
       const data=await root.FBZData.getProfileComparisonPage(s.uid,{filters:query.filters,offset:query.offset,limit:12});
       if(!current(s)||version!==s.version)return;
-      if(!data){s.confirmed=null;s.hasMore=false;s.peer='';document.getElementById('comparisonFilters').hidden=true;document.getElementById('comparisonWith').textContent='';document.getElementById('comparisonFilters').elements.competition_id.options.length=1;document.getElementById('comparisonOverview').replaceChildren();content.innerHTML='<div class="empty-state"><strong>Сравнение недоступно</strong><p>Профиль закрыт или больше недоступен.</p></div>';return;}
+      if(!data)return unavailable(s,content);
+      // Ratings can disappear between pages. Discard the old rows before a single restart.
+      if(query.offset>0&&!data.items?.length){
+        s.confirmed=null;s.offset=0;
+        if(Number(data.total)>0)return load();
+        query.offset=0;
+      }
       const select=document.getElementById('comparisonFilters').elements.competition_id;
       const selected=s.filters.competition_id;
       select.innerHTML='<option value="">Все общие турниры</option>'+(data.competitions||[]).map(c=>'<option value="'+Number(c.id)+'">'+esc(FBZNames.competition(c.name))+'</option>').join('');
+      if(selected&&![...select.options].some(o=>o.value===selected)){
+        select.add(new Option('Турнир недоступен',selected));
+      }
       select.value=selected;
       s.peer=data.profile?.username?'@'+data.profile.username:'Болельщик';
       document.getElementById('comparisonWith').textContent='Вы и '+s.peer;
@@ -70,9 +97,15 @@
       s.hasMore=Boolean(data.has_more);s.nextOffset=Number(data.next_offset);content.innerHTML=render(data,s);
       if(restoreFocus){const first=content.querySelector('.comparison-match');if(first&&query.offset!==retained.offset){first.focus({preventScroll:true});first.scrollIntoView({block:'nearest',behavior:'instant'});}else{const status=content.querySelector('.collection-pagination [role="status"]');if(status){status.tabIndex=-1;status.focus({preventScroll:true});}}}
     }catch(error){if(current(s)&&version===s.version){
+      if(['42501','PGRST301','PGRST302','PGRST303'].includes(error?.code)||[401,403,404].includes(Number(error?.status||error?.statusCode)))return unavailable(s,content);
+      if(retained&&!root.FBZDomain.canRetainReadResult(error)){
+        s.confirmed=null;s.hasMore=false;
+        document.getElementById('comparisonOverview').replaceChildren();
+        content.replaceChildren();
+      }
       s.failed=true;
       const errorMarkup='<div class="collection-error" role="status"><span>Не удалось загрузить сравнение</span><button class="btn btn-g btn-sm" type="button" data-fbz-click="comparison.retry">Повторить</button></div>';
-      if(retained)content.insertAdjacentHTML('afterbegin',errorMarkup);else content.innerHTML=errorMarkup;
+      if(s.confirmed)content.insertAdjacentHTML('afterbegin',errorMarkup);else content.innerHTML=errorMarkup;
     }}
     finally{if(current(s)&&version===s.version){s.loading=false;content.setAttribute('aria-busy','false');}}
   }

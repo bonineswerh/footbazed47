@@ -1741,7 +1741,7 @@
   "Профиль закрыт. Видимость каждой оценки настраивается отдельно.": "Your profile is private. Each rating has its own visibility setting.",
   "История поиска очищена.": "Search history cleared.",
   "Хранилище вкладки недоступно.": "Tab storage is unavailable.",
-  "Регистрация приостановлена. Пока можно смотреть матчи без аккаунта.": "Registration is paused. You can still browse matches without an account.",
+  "Регистрация приостановлена. Без аккаунта можно открыть календарь и попробовать оценить три вымышленных матча.": "Sign-ups are paused. You can still browse the calendar and try rating three fictional matches.",
   "Публичные оценки сохраняются в общих показателях матчей. Чтобы скрыть одну оценку, отключите её публикацию при сохранении. Фотография профиля остаётся доступна по прямой ссылке.": "Public ratings stay in match statistics. To hide an individual rating, turn off “Show on profile and in feed” when saving. Your profile picture remains accessible via its direct link.",
   "Один общий матч": "One shared match",
   "Пока рано судить о сходстве вкусов.": "Too early to compare your tastes.",
@@ -1759,5 +1759,13 @@
   "Выберите балл, чтобы увидеть оценку друга.": "Pick a score to reveal your friend’s rating.",
   "Сначала": "Start over",
   "Близкие оценки (±1) —": "Similar ratings (±1) —",
-  "Друг": "Friend"
+  "Друг": "Friend",
+  "Матчи дневника": "Diary matches",
+  "Совпали": "Exact match",
+  "Разница в 1 балл": "One point apart",
+  "Разница от 2 баллов": "Two or more points apart",
+  "Турнир недоступен": "Competition unavailable",
+  "Север» отыгрался на 84-й минуте и забил победный мяч в добавленное время.": "North» equalised in the 84th minute and won it in stoppage time.",
+  "За весь матч команды нанесли два удара в створ. Вратарь «Зари» отбил пенальти.": "Just two shots on target all game. Dawn’s keeper saved a penalty.",
+  "После перерыва «Заря» уступала в три мяча. На последней минуте капитан сравнял счёт.": "Dawn trailed by three after the break. Their captain equalised in the last minute."
 }

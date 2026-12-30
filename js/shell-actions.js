@@ -6,7 +6,7 @@ FBZActions.register({
   "shell.go-leaderboard":()=>go('leaderboard'),
   "shell.go-friends":()=>go('friends'),
   "shell.open-global-search":()=>openGlobalSearch(),
-  "shell.open-auth":()=>openAuth(),
+  "shell.open-auth":(_,button)=>{button.focus({preventScroll:true});openAuth();},
   "shell.mark-all-read":()=>markAllRead(),
   "shell.close-notif":()=>closeNotif(true),
   "shell.open-register":()=>openRegister(),

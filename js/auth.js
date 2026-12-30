@@ -108,6 +108,7 @@ function switchToLogin(){
   hideAllAuth();
   document.getElementById('authLogin').style.display='block';
   clearAuthError('loginErr');
+  document.querySelector('#authOv.on #loginEmail')?.focus();
 }
 
 function switchToRegister(){
@@ -117,6 +118,7 @@ function switchToRegister(){
   hideAllAuth();
   document.getElementById('authStep1').style.display='block';
   clearAuthError('authE');
+  document.querySelector('#authOv.on #authStep1 :is(button,input):not([hidden] *)')?.focus();
 }
 
 function switchToRecovery(){

@@ -479,7 +479,10 @@
       <div class="auth-step" id="authStep1">
         <h2>Регистрация</h2>
         <p style="color:var(--text2);margin-bottom:16px;"><a class="safety-link" href="/safety.html" target="_blank" rel="noopener noreferrer">Безопасность и правила</a></p>
-        <p class="auth-step-note" id="signupPause" role="status">Регистрация приостановлена. Пока можно смотреть матчи без аккаунта.</p>
+        <div id="signupPause">
+          <p class="auth-step-note" role="status">Регистрация приостановлена. Без аккаунта можно открыть календарь и попробовать оценить три вымышленных матча.</p>
+          <button class="btn btn-l" type="button" style="width:100%" data-fbz-click="app.preview-diary">Попробовать дневник</button>
+        </div>
         <div id="signupFields" hidden>
         <label class="sr-only" for="authEmail">Email</label>
         <input class="input" type="email" placeholder="example@mail.ru" id="authEmail" autocomplete="email" inputmode="email">
@@ -769,12 +772,12 @@
   <script src="js/overlays.js?v=20261218"></script>
   <script src="js/confirm.js?v=42"></script>
   <script src="js/actions.js?v=2"></script>
-  <script src="js/shell-actions.js?v=20261007-community"></script>
+  <script src="js/shell-actions.js?v=20261230"></script>
   <script src="js/home.js?v=20261030-journey"></script>
   <script src="js/feature-loader.js?v=20261010-polish"></script>
   <script src="js/notification-counter.js?v=20261008"></script>
-  <script src="app.js?v=20261218"></script>
-  <script src="js/auth.js?v=20261218"></script>
+  <script src="app.js?v=20261230"></script>
+  <script src="js/auth.js?v=20261230"></script>
   <script src="js/rating-loader.js?v=20261218"></script>
   <script src="js/match-updates.js?v=20261011-freshness"></script>
   <script src="js/matches.js?v=20261013-refinement"></script>

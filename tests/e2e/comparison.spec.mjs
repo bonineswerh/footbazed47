@@ -28,6 +28,41 @@ test('comparison removes retained results when the profile becomes unavailable',
   await expect(page.locator('.comparison-summary')).toHaveCount(0);
 });
 
+test('access denial on continuation clears previous ratings and profile metadata',async({page})=>{
+  await prepare(page);
+  await page.getByRole('button',{name:'Сравнить оценки',exact:true}).click();
+  await expect(page.locator('.comparison-match')).toHaveCount(12);
+  await page.evaluate(()=>{
+    const client=window.__FOOTBAZED_TEST_CLIENT__,rpc=client.rpc;
+    client.rpc=(name,args)=>name==='get_profile_comparison_page'?Promise.resolve({data:null,error:{code:'42501'}}):rpc(name,args);
+  });
+  await page.locator('#comparisonOverlay').getByRole('button',{name:'Далее →'}).click();
+  await expect(page.locator('#comparisonContent')).toContainText('Сравнение недоступно');
+  await expect(page.locator('.comparison-match,.comparison-summary')).toHaveCount(0);
+  await expect(page.locator('#comparisonWith')).toBeEmpty();
+  await expect(page.locator('#comparisonCompetition option')).toHaveCount(1);
+});
+test('a removed last page returns to a fresh first page only once',async({page})=>{
+  await prepare(page);
+  await page.getByRole('button',{name:'Сравнить оценки',exact:true}).click();
+  await expect(page.locator('.comparison-match')).toHaveCount(12);
+  await page.evaluate(()=>{
+    const client=window.__FOOTBAZED_TEST_CLIENT__,rpc=client.rpc;
+    window.pageOffsets=[];
+    client.rpc=async(name,args)=>{
+      const response=await rpc(name,args);
+      if(name==='get_profile_comparison_page'){
+        window.pageOffsets.push(args.p_offset);
+        Object.assign(response.data,{items:args.p_offset?[]:response.data.items.slice(0,1),total:1,has_more:false});
+      }
+      return response;
+    };
+  });
+  await page.locator('#comparisonOverlay').getByRole('button',{name:'Далее →'}).click();
+  await expect(page.locator('.comparison-match')).toHaveCount(1);
+  await expect(page.locator('#comparisonContent')).toContainText('Один общий матч');
+  expect(await page.evaluate(()=>window.pageOffsets)).toEqual([12,0]);
+});
 test('empty comparison offers match search and an empty tournament can be cleared',async({page})=>{
   await prepare(page,{comparisonItems:common.filter(x=>x.competition_id===7)});
   await page.getByRole('button',{name:'Сравнить оценки',exact:true}).click();
@@ -50,6 +85,7 @@ test('сравнение загружается по нажатию, имеет 
   await expect(page.locator('.comparison-summary')).toContainText('33%');
   await expect(page.locator('.comparison-summary')).toContainText('2.8');
   await expect(page.locator('.comparison-sample')).toContainText('6 из 18');
+  await expect(page.locator('.comparison-breakdown b')).toHaveText(['3','3','12']);
   await page.locator('#comparisonOverlay').getByRole('button',{name:'Далее →',exact:true}).click();
   await expect(page.locator('.comparison-match')).toHaveCount(6);
   await expect(page.locator('.comparison-summary')).toContainText('33%');
@@ -57,6 +93,7 @@ test('сравнение загружается по нажатию, имеет 
   await page.locator('#comparisonFilters').getByLabel('Турнир',{exact:true}).selectOption('7');
   await expect(page.locator('.comparison-match')).toHaveCount(9);
   await expect(page.locator('.comparison-sample')).toContainText('6 из 9');
+  await expect(page.locator('.comparison-breakdown b')).toHaveText(['3','3','3']);
   await page.locator('.comparison-sort').getByRole('button',{name:'Различия',exact:true}).click();
   await expect(page.locator('.comparison-match').first()).toContainText('Разница 4');
   await page.locator('.comparison-sort').getByRole('button',{name:'Близкие',exact:true}).click();
