@@ -1,7 +1,6 @@
 (function(){
   'use strict';
 
-  const STORAGE_KEY='fbz:recent-searches';
   let timer=null;
   let requestVersion=0;
   let activeIndex=-1;
@@ -132,14 +131,14 @@
 
   function readRecent(){
     try{
-      const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+      const value=JSON.parse(sessionStorage.getItem(recentSearchKey())||'[]');
       return Array.isArray(value)?value.filter(item=>typeof item==='string').slice(0,5):[];
     }catch{return[];}
   }
 
   function saveRecent(query){
     const next=[query,...readRecent().filter(item=>item.toLocaleLowerCase('ru-RU')!==query.toLocaleLowerCase('ru-RU'))].slice(0,5);
-    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(next));}catch{}
+    try{sessionStorage.setItem(recentSearchKey(),JSON.stringify(next));}catch{}
   }
 
   function renderStart(){
@@ -163,7 +162,7 @@
   }
 
   function clearRecent(){
-    try{localStorage.removeItem(STORAGE_KEY);}catch{}
+    clearSearchHistory();
     renderStart();
   }
 

@@ -24,6 +24,16 @@ function runtimeConfig(){
 }
 
 const server=createServer((request,response)=>{
+  try{serve(request,response);}
+  catch{
+    // During local editing a locale entry or source file may be incomplete.
+    // Fail this request, but keep the test server alive and never echo source.
+    if(response.headersSent){response.destroy();return;}
+    response.writeHead(500,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'});
+    response.end('Local asset unavailable. Check the build and locale catalog.');
+  }
+});
+function serve(request,response){
   // Exercise production script restrictions in local development and browser tests.
   for(const [key,value] of Object.entries(securityHeaders))response.setHeader(key,value);
   let pathname;
@@ -75,8 +85,8 @@ const server=createServer((request,response)=>{
     response.end(readFileSync(file,'utf8').replace('<script src="/api/config.js"','<script src="/__demo/fixture.js"></script>\n  <script src="/api/config.js"'));
     return;
   }
-  createReadStream(file).pipe(response);
-});
+  createReadStream(file).on('error',()=>response.destroy()).pipe(response);
+}
 
 server.listen(port,'127.0.0.1',()=>console.log(`FOOTBAZED test server: http://127.0.0.1:${port}`));
 

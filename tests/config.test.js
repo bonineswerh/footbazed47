@@ -114,3 +114,10 @@ test('runtime config accepts public local keys and rejects URLs with credentials
     assert.equal(handler.resolveRuntimeConfig({SUPABASE_PUBLIC_URL:url,SUPABASE_ANON_KEY:key}).error,'runtime_config_invalid_url');
   }
 });
+
+test('registration requires opt-in and stays paused on the existing production database',()=>{
+  const preview={SUPABASE_PUBLIC_URL:'https://test.supabase.co',SUPABASE_PUBLISHABLE_KEY:'sb_publishable_demo'};
+  assert.equal(handler.resolveRuntimeConfig(preview).registrationOpen,false);
+  assert.equal(handler.resolveRuntimeConfig({...preview,FOOTBAZED_REGISTRATION_OPEN:'1'}).registrationOpen,true);
+  assert.equal(handler.resolveRuntimeConfig({VERCEL:'1',VERCEL_ENV:'production',FOOTBAZED_REGISTRATION_OPEN:'1'}).registrationOpen,false);
+});

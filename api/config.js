@@ -44,7 +44,9 @@ function resolveRuntimeConfig(environment=process.env,{local=false}={}){
   const override=local&&!isCI(environment)&&!environment.VERCEL&&!environment.VERCEL_ENV&&environment.FOOTBAZED_ALLOW_PRODUCTION==='1';
   if(!production&&!override&&isProductionSupabaseUrl(url))return {environment:name,error:'production_supabase_blocked'};
   if(!isPublicSupabaseKey(key))return {environment:name,error:'unsafe_runtime_key'};
-  return {environment:name,supabaseUrl:url,supabaseKey:key};
+  // UI only. Signups must also be disabled at the identity provider.
+  const registrationOpen=environment.FOOTBAZED_REGISTRATION_OPEN==='1'&&!isProductionSupabaseUrl(url);
+  return {environment:name,supabaseUrl:url,supabaseKey:key,registrationOpen};
 }
 
 function sendScript(res,status,payload,head=false){

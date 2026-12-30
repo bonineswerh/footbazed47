@@ -20,7 +20,7 @@ function setRatingLoading(loading){
   document.getElementById('matchRatingClear').disabled=loading||rScore===null;
 }
 
-document.getElementById('rateOv')?.addEventListener('fbz:overlay-close',()=>{ratingContext=null;});
+document.getElementById('rateOv')?.addEventListener('fbz:overlay-close',()=>{ratingContext=null;document.getElementById('rCmt').value='';});
 
 const POSITION_GROUP={
   GK:'gk',DF:'def',CB:'def',LB:'def',LWB:'def',RB:'def',RWB:'def',
@@ -80,7 +80,7 @@ async function openRatingForm(mid,mode='rating'){
     if(existing){
       selScore(existing.match_rating,RATING_LABELS);
       document.getElementById('rCmt').value=existing.comment||'';
-      document.getElementById('rPub').checked=existing.is_public!==false;
+      document.getElementById('rPub').checked=existing.is_public===true;
       selectSupporterSide(existing.supporter_side||'neutral');
       updateRatingCommentCount();
     }
@@ -95,7 +95,7 @@ async function openRatingForm(mid,mode='rating'){
     setRatingLoading(false);
   }catch(error){
     if(!isRatingCurrent(context))return;
-    console.error('Rating form error:',error);
+    console.error('Rating form error');
     document.getElementById('rateOv').setAttribute('aria-busy','false');
     document.getElementById('rMI').innerHTML=`<span role="status">Не удалось загрузить оценку.</span> <button class="btn btn-g btn-sm" type="button" ${FBZActions.attrs("ratings.open-rate",[matchId,context.mode])}>Повторить</button>`;
   }
@@ -112,7 +112,7 @@ function resetRatingForm(){
   document.getElementById('rSupportAway').textContent='Вторая команда';
   for(const id of ['rSupportHomeMark','rSupportAwayMark'])document.getElementById(id).innerHTML=ico('shield',20);
   document.getElementById('rCmt').value='';
-  document.getElementById('rPub').checked=true;
+  document.getElementById('rPub').checked=false;
   document.querySelectorAll('input[name="ratingSupporterSide"]').forEach(input=>{input.checked=false;});
   document.getElementById('rPlayers').innerHTML='<div class="rating-loading"><div class="spin"></div><span>Загружаем составы</span></div>';
   ratingPlayers.clear();
@@ -236,7 +236,7 @@ async function loadRatePlayers(match,context){
     const{data,error}=await sb.rpc('get_match_lineup',{p_match_id:context.matchId});
     if(error)throw error;
     lineup=data;
-  }catch(error){console.error('Match lineup error:',error);failed=true;}
+  }catch(error){console.error('Match lineup error');failed=true;}
   if(!isRatingCurrent(context))return;
   ratingPlayers.clear();
   const players=lineup?.available&&Array.isArray(lineup.players)?lineup.players.filter(p=>p.participation!=='bench'):[];
@@ -496,7 +496,7 @@ async function saveRating(){
     if(current){toast(wasExisting?'Оценка обновлена':'Оценка сохранена','ok');closeRate();}
     refreshAfterRatingChange(context.matchId);
   }catch(error){
-    console.error('Rating save error:',error);
+    console.error('Rating save error');
     if(isRatingCurrent(context))toast(ratingErrorMessage(error),'err');
   }finally{
     context.saving=false;
@@ -530,7 +530,7 @@ async function deleteRating(context){
     refreshAfterRatingChange(context.matchId);
     return true;
   }catch(error){
-    console.error('Rating delete error:',error);
+    console.error('Rating delete error');
     toast('Не удалось удалить оценку','err');
     return false;
   }

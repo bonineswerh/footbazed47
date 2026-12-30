@@ -1,0 +1,32 @@
+.safety{font-size:1rem;line-height:1.62;overflow-wrap:anywhere}
+.safe-wrap{width:min(1080px,92%);margin:auto}
+.safe-top,.safety footer{display:flex;align-items:center;justify-content:space-between;padding-block:1rem;border-bottom:1px solid var(--b2)}
+.safety a{color:var(--accent2);text-underline-offset:4px}
+.safety :is(header,nav,footer) a{display:inline-flex;align-items:center;min-height:44px;gap:.4em;text-decoration:none;font-weight:650}
+.safe-top a:first-child{letter-spacing:.1em;gap:0;color:var(--snow);font-size:1.08rem;font-weight:900}
+.safe-top span,.safety dt{color:var(--accent2)}
+.safety h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.1;letter-spacing:-.045em;margin:clamp(2rem,6vw,4.5rem) 0 1rem;text-wrap:balance}
+.safe-lead{font-size:clamp(1rem,2vw,1.25rem);max-width:60ch;color:var(--text2)}
+.safe-note{border:1px solid var(--b2);border-inline-start:3px solid var(--accent2);background:var(--accent4);border-radius:var(--radius-control);margin:1.6rem 0;padding:1rem 1.25rem;color:var(--text2)}
+.safe-note strong{display:block;color:var(--snow);margin-bottom:.2rem}
+.safe-layout{display:grid;grid-template-columns:1fr 3fr;gap:2rem;align-items:start}
+.safety nav{display:grid;position:sticky;top:1rem;gap:.2rem}
+.safety nav a{padding:.48rem .8rem;color:var(--text2);border-radius:var(--radius-control)}
+.safety nav a:hover,.safety summary:hover{background:var(--accent4);color:var(--accent2)}
+.safety section{background:var(--bg2);border-radius:var(--radius-card);padding:clamp(1rem,3vw,2rem);border:1px solid var(--b2);scroll-margin:1rem;margin-bottom:1rem}
+.safety section:target{border-color:var(--accent2)}
+.safety h2{font-size:clamp(1.35rem,3vw,1.75rem);line-height:1.2;letter-spacing:-.03em}
+.safety :is(dt,p,ol,details){margin-top:1rem}
+.safety :is(dt,summary){font-weight:700}
+.safety :is(dd,section p,li){color:var(--text2)}
+.safety ol{padding-left:1.4rem}
+.safety li+li{margin-top:.6rem}
+.safety details{border-top:1px solid var(--b2)}
+.safety summary{padding:.85rem .2rem;cursor:pointer}
+.safety details p:first-of-type{margin-top:0}
+.safety footer{justify-content:flex-end}
+@media(max-width:800px){
+  .safe-layout{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .safety nav{position:static;display:flex;flex-wrap:wrap;gap:.35rem}
+  .safety nav a{border:1px solid var(--b2);font-size:.9rem}
+}
